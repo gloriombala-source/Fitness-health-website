@@ -1,101 +1,234 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* Main theme colors for the whole page*/
+:root {
+  --blue: #0073E6;
+  --lime: #C4E538;
+  --orange: #FF6B00;
+  --bg-dark: #000;
+  --bg-card: #141414;   
+}
 
+/* Resets the spacing so browsers don't add weird random gaps */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Main page background and text style */
 body {
-  background: #000;
+  background: var(--bg-dark);
   color: #fff;
   font-family: sans-serif;
   line-height: 1.6;
-}sss
+}
 
-.box { max-width: 1000px; margin: auto; padding: 30px 20px; }
+/* Centers the page content and keeps it from stretching too wide */
+.box {
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+/* Helper classes for hiding stuff or coloring text quickly */
 .hidden { display: none; }
-.lime-text { color: #C4E538; font-size: 0.8rem; margin-bottom: 8px; }
-.orange-text { color: #FF6B00; }
+.lime-text { color: var(--lime); font-size: 0.8rem; margin-bottom: 8px; }
+.orange-text { color: var(--orange); }
 
-/* Header and controls*/
-header { background: #111; border-bottom: 3px solid #FF6B00; }
-h1 { font-size: 2.5rem; margin-bottom: 20px; }
+/* Top header and search bar */
+header {
+  background: #111;
+  border-bottom: 3px solid var(--orange);
+}
 
-.controls { display: flex; flex-wrap: wrap; gap: 10px; }
+/* Main page title */
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+/* Puts the dropdown, search bar, and button in a neat row */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 
 select, input {
   padding: 12px 16px;
   border-radius: 25px;
-  border: 2px solid #0073E6;
+  border: 2px solid var(--blue);
   background: #1a1a1a;
   color: #fff;
 }
-input { flex: 1; min-width: 200px; }
 
-/* Buttons are blue -> vibrant orange when hovered */
+/* Makes the search bar stretch to fill extra space */
+input {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Blue button that turns orange when you hover over it */
 .btn {
   padding: 12px 24px;
   border-radius: 25px;
   border: none;
-  background: #0073E6;
+  background: var(--blue);
   color: #fff;
   font-weight: bold;
   cursor: pointer;
 }
-.btn:hover { background: #FF6B00; color: #000; }
 
-/* Recipe grid */
+.btn:hover {
+  background: var(--orange);
+  color: #000;
+}
+
+/* Recipe card grids */
+/* fits as many recipe cards per row as possible */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 20px;
 }
 
+/* Individual recipe cards that you can click */
 .card {
-  background: #141414;
+  background: var(--bg-card);
   border: 1px solid #333;
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
 }
-.card:hover { border-color: #C4E538; }
-.card img { width: 100%; height: 160px; object-fit: cover; }
-.card h3 { padding: 15px; color: #FF6B00; text-transform: uppercase; }
 
-/* detail view */
+/* Lights up the border lime green */
+.card:hover { border-color: var(--lime); }
+
+/* Crops card images so they are all the exact same height */
+.card img { width: 100%; height: 160px; object-fit: cover; }
+
+/* Recipe name inside the card */
+.card h3 { padding: 15px; color: var(--orange); text-transform: uppercase; }
+
+/* Recipe page*/
+/* Space below the back button */
 #back-btn { margin-bottom: 20px; }
+
+/* Top box holding the big recipe photo and info */
 .top-info {
   display: flex;
   flex-wrap: wrap;
-  background: #141414;
-  border: 1px solid #0073E6;
+  background: var(--bg-card);
+  border: 1px solid var(--blue);
   margin-bottom: 30px;
 }
-.top-info img { width: 100%; max-width: 380px; height: 250px; object-fit: cover; }
-.meta { flex: 1; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 15px; }
 
+/* Big photo on the detail page */
+.top-info img {
+  width: 100%;
+  max-width: 380px;
+  height: 250px;
+  object-fit: cover;
+}
+
+/* Right side next to the photo with title and tags */
+.meta {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* Row of nutrtion info tags */
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.tags span { border: 1px solid #C4E538; color: #C4E538; padding: 5px 10px; font-size: 0.8rem; }
 
-/* Ingredients and method */
-.columns { display: grid; grid-template-columns: 1fr 1.5fr; gap: 30px; }
-.columns h2 { color: #0073E6; border-bottom: 1px solid #333; padding-bottom: 8px; margin-bottom: 15px; }
+.tags span {
+  border: 1px solid var(--lime);
+  color: var(--lime);
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
 
-/* Nutrittion part */
+/* Nutrtion labels*/
 .nutrition-section { margin-bottom: 30px; }
-.nutrition-section h3 { color: #0073E6; border-bottom: 1px solid #333; padding-bottom: 8px; margin-bottom: 15px; }
+
 .traffic-lights { display: flex; flex-wrap: wrap; gap: 10px; }
 
-.nutri-box { width: 76px; border-radius: 35px 35px 12px 12px; overflow: hidden; border: 1px solid #555; text-align: center; color: #111; }
-.nutri-top { padding: 10px 4px 8px; display: flex; flex-direction: column; justify-content: center; min-height: 74px; border-bottom: 1px solid #444; font-size: 0.75rem; }
+/* Food label style box */
+.nutri-box {
+  width: 76px;
+  border-radius: 35px 35px 12px 12px;
+  overflow: hidden;
+  border: 1px solid #555;
+  text-align: center;
+  color: #111;
+}
+
+/* Top half of badge (nutrient name + grams) */
+.nutri-top {
+  padding: 10px 4px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 74px;
+  border-bottom: 1px solid #444;
+  font-size: 0.75rem;
+}
+
 .nutri-top b { font-size: 0.95rem; margin-top: 2px; }
+
+/* Bottom grey bar showing percentage */
 .nutri-bottom { background: #e6e6e6; padding: 5px; font-weight: bold; font-size: 0.9rem; }
 
+/* Traffic light color levels (low = green, medium = amber, high = red) */
 .neutral { background: #fff; }
 .green   { background: #85c441; }
 .amber   { background: #f8b334; }
 .red     { background: #e31c24; color: #fff; }
-  
-/* check boxes on ingredients */
 
-.columns ul li, .columns ul label { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
-.columns ol { list-style: none; padding-left: 0; }
+/*Ingredients and method */
+/* narrower left column for ingredients and wider right for steps */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 30px;
+}
 
-input[type="checkbox"] { accent-color: #C4E538; width: auto !important; min-width: 0 !important; flex: none !important; margin-top: 5px; }
+/* Blue underlined section titles */
+.columns h2,
+.nutrition-section h3 {
+  color: var(--blue);
+  border-bottom: 1px solid #333;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+}
 
-@media (max-width: 700px) { .columns { grid-template-columns: 1fr; } }
+/* Lines up checkboxes nicely next to each ingredient */
+.columns ul li,
+.columns ul label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.columns ol {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* Makes checkboxes lime green */
+input[type="checkbox"] {
+  accent-color: var(--lime);
+  width: auto;
+  min-width: 0;
+  flex: none;
+  margin-top: 5px;
+}
+
+/* Adjusts to phone screen */
+/* Stacks ingredients and steps on top of each other on smaller screens */
+@media (max-width: 700px) {
+  .columns { grid-template-columns: 1fr; }
+}

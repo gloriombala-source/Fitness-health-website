@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+  
 <head>
   <meta charset="UTF-8">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
   <title>Membership Plans</title>
+  
   <!-- Connects this HTML page to style.css file -->
  <link rel="stylesheet" href="subscription.css">
   
@@ -12,11 +16,17 @@
 <body>
   
   <nav style="background: #111; padding: 15px 30px; display: flex; gap: 25px; border-bottom: 2px solid #ff6600;">
-    <a href="index.html" style="color: white; text-decoration: none; font-weight: bold;">Home</a>
-    <a href="nutrition.html" style="color: white; text-decoration: none; font-weight: bold;">Nutrition</a>
-    <a href="workout.html" style="color: white; text-decoration: none; font-weight: bold;">Workouts</a>
-    <a href="progress.html" style="color: white; text-decoration: none; font-weight: bold;">Progress</a>
-    <a href="subscription.html" style="color: white; text-decoration: none; font-weight: bold;">Subscription</a>
+    <a href="dashboard.html">Home</a>
+      <!-- Link to dashboard homepage -->
+
+      <a href="workout.html">Workouts</a>
+      <!-- Link to workouts page -->
+
+      <a href="nutrition.html">Nutrition</a>
+      <!-- Link to nutrition page -->
+
+      <a href="progress.html">Progress Tracker</a>
+      <!-- Link to progress tracker page -->
   </nav>
 
   
@@ -33,12 +43,14 @@
       
       <!-- Weekly - Basic -->
       <div class="card">
+        
         <div class="card-header">
           <h3>Basic.</h3>
           <span class="pill-tag">WEEKLY</span>
         </div>
         
         <div class="divider"></div>
+        
         <div class="price">Free</div>
         
         <ul>
@@ -52,19 +64,25 @@
 
       <!-- Monthly - Standard (Center box thsts higher up) -->
       <div class="card featured">
+        
         <div class="top-badge">MOST POPULAR</div>
+        
         <div class="card-header">
           <h3>Standard.</h3>
           <span class="pill-tag">MONTHLY</span>
         </div>
+        
         <div class="divider"></div>
+        
         <div class="price"><span>€</span>24<span>.99</span></div>
+        
         <ul>
           <li>15 recipes</li>
           <li>15 guided workouts</li>
           <li>Progress tracker</li>
           <li>10% off personal trainers</li>
         </ul>
+        
         <button class="btn-solid" onclick="selectPlan('Monthly - Standard (€24.99)')">Get Started</button>
         
       </div>
@@ -93,18 +111,21 @@
 
     <!-- Bottom streak banner -->
     <section class="streak-banner">
+      
       <div>
         <strong>🔥 Monthly Streak Reward:</strong> Log 30 days in a row on Basic to unlock <b>14 days of Premium free!</b>
       </div>
+      
       <div class="streak-controls">
         <span>Streak: <b id="streak-num">12</b>/30 days</span>
         <button class="btn-solid small" onclick="logDay()">+ Login Today</button>
       </div>
+      
     </section>
 
   </main>
 
-  <!-- Connects this HTML page to your script.js file -->
+  <!-- Connects HTML page to script.js file -->
   <script src="subscription.js"></script>
 </body>
 </html>   

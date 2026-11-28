@@ -14,22 +14,45 @@
 </head>
   
 <body>
-  
-  <nav style="background: #111; padding: 15px 30px; display: flex; gap: 25px; border-bottom: 2px solid #ff6600;">
-    <a href="dashboard.html">Home</a>
-      <!-- Link to dashboard homepage -->
+  <!-- Top navigation bar -->
+  <nav class="navbar">
+    <!-- Website logo -->
+    <h1>MacroMate</h1>
 
-      <a href="workout.html">Workouts</a>
+    <!-- Main navigation links -->
+    <div class="nav-links">
+      <!-- Link to home page -->
+      <a href="Landing.html">Home</a>
+
       <!-- Link to workouts page -->
+      <a href="workouts.html">Workouts</a>
 
-      <a href="nutrition.html">Nutrition</a>
       <!-- Link to nutrition page -->
+      <a href="nutrition.html">Nutrition</a>
 
-      <a href="progress.html">Progress Tracker</a>
       <!-- Link to progress tracker page -->
+      <a href="progress.html">Progress Tracker</a>
+
+      <!-- Dropdown menu for extra pages -->
+      <div class="dropdown">
+        <button type="button" class="dropbtn">More ▼</button>
+
+        <!-- Hidden links that appear when hovering over More -->
+        <div class="dropdown-content">
+          
+          <!-- Link to about page -->
+          <a href="about.html">About Us</a>
+
+          <!-- Link to subscriptions page -->
+          <a href="subscriptions.html">Subscriptions</a>
+
+          <!-- Link to contact page -->
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
   </nav>
 
-  
   <!-- Top Page Title & Subtitle -->
   <header>
     <h1>Membership Available Now</h1>

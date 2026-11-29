@@ -1,3 +1,4 @@
+// 26423952 Lana Qaddoura
 function nextStep(current, next)
 {
     // Hides the current step

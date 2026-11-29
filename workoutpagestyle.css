@@ -581,3 +581,28 @@ a.list-item:hover {
     grid-template-columns: 36px 1fr 1fr 50px;
   }
 }
+
+/* ===== STRETCHING PAGE ===== */
+/* Grey writing under the HOLD TIMERS heading */
+.stretch-info {
+  color: var(--grey);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Makes the YouTube videos fill the card and keep the normal video shape */
+.video-box {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: 12px;
+  margin-top: 14px;
+}
+
+/* Makes the audio players go the full width of their card */
+.card audio {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+}
